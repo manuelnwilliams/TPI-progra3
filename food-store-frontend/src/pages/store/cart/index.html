@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Carrito – Food Store</title>
+  <link rel="stylesheet" href="../../../style.css" />
+  <link rel="stylesheet" href="./cart.css" />
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- ── Encabezado de página ─────────────────────────────────────────────── -->
+<div class="cart-page-header">
+  <div class="container">
+    <h1>🛒 Mi Carrito</h1>
+    <p class="text-muted text-sm" id="header-count"></p>
+  </div>
+</div>
+
+<!-- ── Layout principal ─────────────────────────────────────────────────── -->
+<div class="container cart-layout">
+
+  <!-- Columna izquierda: lista de items -->
+  <section class="cart-items-col" aria-label="Productos en el carrito">
+
+    <!-- Toolbar del carrito -->
+    <div class="cart-toolbar" id="cart-toolbar">
+      <a href="/src/pages/store/home/index.html" class="btn btn-ghost btn-sm">
+        ← Seguir comprando
+      </a>
+      <button class="btn btn-ghost btn-sm text-danger" id="btn-clear-cart">
+        🗑️ Vaciar carrito
+      </button>
+    </div>
+
+    <!-- Lista de productos -->
+    <div id="cart-items-list"></div>
+
+    <!-- Estado vacío -->
+    <div id="empty-cart" class="empty-cart hidden">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Todavía no agregaste ningún producto.</p>
+      <a href="/src/pages/store/home/index.html" class="btn btn-primary mt-3">
+        Explorar productos
+      </a>
+    </div>
+
+  </section>
+
+  <!-- Columna derecha: resumen y checkout -->
+  <aside class="cart-summary-col" id="cart-summary">
+    <div class="summary-card card">
+      <h2 class="summary-title">Resumen del Pedido</h2>
+
+      <div class="summary-lines">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0</span>
+        </div>
+        <div class="summary-line">
+          <span>Envío</span>
+          <span id="summary-shipping">$0</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <span id="summary-total">$0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" id="btn-checkout">
+        Proceder al Pago →
+      </button>
+      <p class="summary-note">🔒 Pago seguro · Envío a domicilio</p>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MODAL DE CHECKOUT
+════════════════════════════════════════════════════════════════════════ -->
+<div id="checkout-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal checkout-modal">
+
+    <!-- Header del modal -->
+    <div class="checkout-modal-header">
+      <h2 id="modal-title">Completar Pedido</h2>
+      <button class="modal-close" id="btn-modal-close" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper" aria-hidden="true">
+      <div class="step active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Entrega</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label">Pago</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label">Confirmar</span>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: Datos de entrega ──────────────────────────────────── -->
+    <div id="step-1" class="checkout-step">
+      <h3 class="step-heading">📍 Datos de Entrega</h3>
+
+      <div class="form-group">
+        <label class="form-label" for="co-phone">Teléfono de contacto *</label>
+        <input id="co-phone" type="tel" class="form-control" placeholder="11 1234 5678" />
+        <span class="form-error" id="err-phone"></span>
+      </div>
+
+      <div class="form-group mt-2">
+        <label class="form-label" for="co-address">Dirección de entrega *</label>
+        <input id="co-address" type="text" class="form-control" placeholder="Calle, número, piso, depto…" />
+        <span class="form-error" id="err-address"></span>
+      </div>
+
+      <div class="form-group mt-2">
+        <label class="form-label" for="co-notes">Notas adicionales (opcional)</label>
+        <textarea id="co-notes" class="form-control" rows="2"
+          placeholder="Instrucciones especiales, timbre, referencias…"></textarea>
+      </div>
+
+      <div class="step-actions mt-3">
+        <button class="btn btn-ghost" id="btn-cancel-step1">Cancelar</button>
+        <button class="btn btn-primary" id="btn-next-1">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Método de pago ────────────────────────────────────── -->
+    <div id="step-2" class="checkout-step hidden">
+      <h3 class="step-heading">💳 Método de Pago</h3>
+
+      <div class="payment-options" role="radiogroup" aria-label="Método de pago">
+
+        <label class="payment-option" for="pay-efectivo">
+          <input type="radio" name="payment" id="pay-efectivo" value="EFECTIVO" checked />
+          <div class="payment-card">
+            <span class="payment-icon">💵</span>
+            <div>
+              <strong>Efectivo</strong>
+              <small>Pagás al recibir el pedido</small>
+            </div>
+            <span class="payment-check">✓</span>
+          </div>
+        </label>
+
+        <label class="payment-option" for="pay-tarjeta">
+          <input type="radio" name="payment" id="pay-tarjeta" value="TARJETA" />
+          <div class="payment-card">
+            <span class="payment-icon">💳</span>
+            <div>
+              <strong>Tarjeta</strong>
+              <small>Débito o crédito al recibir</small>
+            </div>
+            <span class="payment-check">✓</span>
+          </div>
+        </label>
+
+        <label class="payment-option" for="pay-transferencia">
+          <input type="radio" name="payment" id="pay-transferencia" value="TRANSFERENCIA" />
+          <div class="payment-card">
+            <span class="payment-icon">🏦</span>
+            <div>
+              <strong>Transferencia</strong>
+              <small>Transferencia bancaria previa</small>
+            </div>
+            <span class="payment-check">✓</span>
+          </div>
+        </label>
+
+      </div>
+      <span class="form-error" id="err-payment"></span>
+
+      <div class="step-actions mt-3">
+        <button class="btn btn-ghost" id="btn-back-2">← Atrás</button>
+        <button class="btn btn-primary" id="btn-next-2">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Confirmación ──────────────────────────────────────── -->
+    <div id="step-3" class="checkout-step hidden">
+      <h3 class="step-heading">✅ Confirmá tu pedido</h3>
+
+      <div class="confirm-summary">
+
+        <!-- Datos de entrega -->
+        <div class="confirm-section">
+          <h4>📍 Entrega</h4>
+          <p id="confirm-phone"></p>
+          <p id="confirm-address"></p>
+          <p id="confirm-notes" class="text-muted text-sm"></p>
+        </div>
+
+        <!-- Método de pago -->
+        <div class="confirm-section">
+          <h4>💳 Pago</h4>
+          <p id="confirm-payment"></p>
+        </div>
+
+        <!-- Productos -->
+        <div class="confirm-section">
+          <h4>🛒 Productos</h4>
+          <ul id="confirm-items" class="confirm-items-list"></ul>
+        </div>
+
+        <!-- Total -->
+        <div class="confirm-total-box">
+          <div class="confirm-total-line">
+            <span>Subtotal</span>
+            <span id="confirm-subtotal"></span>
+          </div>
+          <div class="confirm-total-line">
+            <span>Envío</span>
+            <span id="confirm-shipping"></span>
+          </div>
+          <div class="confirm-total-line confirm-grand-total">
+            <span>Total a pagar</span>
+            <span id="confirm-total"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="step-actions mt-3">
+        <button class="btn btn-ghost" id="btn-back-3">← Atrás</button>
+        <button class="btn btn-primary btn-lg" id="btn-confirm-order">
+          <span id="confirm-btn-text">🎉 Confirmar Pedido</span>
+          <span id="confirm-btn-spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Toast ──────────────────────────────────────────────────────────────── -->
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="./cart.ts"></script>
+</body>
+</html>

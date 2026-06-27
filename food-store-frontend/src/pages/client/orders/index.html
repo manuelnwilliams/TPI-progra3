@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mis Pedidos – Food Store</title>
+  <link rel="stylesheet" href="../../../style.css"/>
+  <link rel="stylesheet" href="./orders.css"/>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="orders-page-header">
+  <div class="container">
+    <h1>📦 Mis Pedidos</h1>
+    <p class="text-muted text-sm">Seguí el estado de todas tus compras</p>
+  </div>
+</div>
+
+<div class="container orders-layout">
+
+  <!-- Filtro por estado -->
+  <div class="orders-toolbar">
+    <div class="filter-chips" id="filter-chips" role="group" aria-label="Filtrar por estado">
+      <button class="chip active" data-status="">Todos</button>
+      <button class="chip" data-status="PENDIENTE">Pendiente</button>
+      <button class="chip" data-status="CONFIRMADO">Confirmado</button>
+      <button class="chip" data-status="EN_PREPARACION">En preparación</button>
+      <button class="chip" data-status="ENTREGADO">Entregado</button>
+      <button class="chip" data-status="CANCELADO">Cancelado</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-state" class="text-center" style="padding:4rem 0">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Empty -->
+  <div id="empty-state" class="empty-state hidden">
+    <div class="empty-icon">📭</div>
+    <h3>No tenés pedidos aún</h3>
+    <p>Cuando hagas tu primer pedido, lo vas a ver acá.</p>
+    <a href="/src/pages/store/home/index.html" class="btn btn-primary mt-3">Ir a la tienda</a>
+  </div>
+
+  <!-- Lista de pedidos -->
+  <div id="orders-list" class="orders-list hidden"></div>
+
+</div>
+
+<!-- ─── Modal detalle ─────────────────────────────────────────────────────── -->
+<div id="order-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal order-modal">
+    <div class="order-modal-header">
+      <div>
+        <h2 id="modal-order-id"></h2>
+        <span id="modal-order-date" class="text-muted text-sm"></span>
+      </div>
+      <button class="modal-close" id="btn-modal-close" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="order-modal-body">
+
+      <div class="modal-section">
+        <h4>📍 Información de Entrega</h4>
+        <p id="modal-client"></p>
+        <p id="modal-payment"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4>🛒 Productos</h4>
+        <ul id="modal-items" class="modal-items-list"></ul>
+      </div>
+
+      <div class="modal-totals">
+        <div class="modal-total-line"><span>Subtotal</span><span id="modal-subtotal"></span></div>
+        <div class="modal-total-line"><span>Envío</span><span id="modal-shipping"></span></div>
+        <div class="modal-total-line modal-grand"><span>Total</span><span id="modal-total"></span></div>
+      </div>
+
+      <div class="modal-status-info" id="modal-status-info"></div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./orders.ts"></script>
+</body>
+</html>

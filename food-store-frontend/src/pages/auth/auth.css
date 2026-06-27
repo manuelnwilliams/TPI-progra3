@@ -1,0 +1,188 @@
+/* ─── Auth module styles ──────────────────────────────────────────────────────
+   Se importa desde login.ts / register.ts junto con style.css
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Layout split */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Columna de marca (izq) */
+.auth-brand {
+  background: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+.auth-brand-inner { position: relative; z-index: 1; color: #fff; }
+.auth-logo { font-size: 4rem; margin-bottom: 1.5rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.auth-tagline {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: .75rem;
+}
+.auth-sub { font-size: 1.05rem; color: rgba(255,255,255,.85); margin-bottom: 2rem; }
+.auth-dots { display: flex; gap: .5rem; }
+.auth-dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+}
+.auth-dots span:first-child { background: #fff; }
+
+/* Formas flotantes decorativas */
+.auth-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
+.shape {
+  position: absolute;
+  font-size: 3rem;
+  opacity: .12;
+  animation: float 6s ease-in-out infinite;
+}
+.shape-1 { top: 10%;  left: 5%;  animation-delay: 0s; }
+.shape-2 { top: 60%;  right: 8%; animation-delay: 1.5s; }
+.shape-3 { bottom: 15%; left: 15%; animation-delay: 3s; }
+.shape-4 { top: 30%;  right: 20%; animation-delay: 4.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0)  rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* Columna formulario (der) */
+.auth-form-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: var(--color-bg);
+  overflow-y: auto;
+}
+.auth-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+}
+.auth-card-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+.auth-icon { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+.auth-card-header h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--color-primary);
+  margin-bottom: .25rem;
+}
+.auth-card-subtitle { font-size: .9rem; color: var(--color-text-muted); }
+
+/* Fila de 2 columnas */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Input con toggle de password */
+.input-password-wrap {
+  position: relative;
+  display: flex;
+}
+.input-password-wrap .form-control { padding-right: 3rem; }
+.toggle-pass {
+  position: absolute;
+  right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  opacity: .7;
+  transition: opacity var(--transition);
+}
+.toggle-pass:hover { opacity: 1; }
+
+/* Btn spinner inline */
+.btn-spinner { font-size: 1rem; }
+
+/* Demo hints */
+.auth-demo-hint {
+  margin-top: 1.5rem;
+  padding: .75rem 1rem;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border);
+}
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .4rem;
+}
+.demo-chip {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: .3rem .65rem;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--color-text);
+}
+.demo-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #FFF7F4;
+}
+
+/* Footer link */
+.auth-footer-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: .9rem;
+  color: var(--color-text-muted);
+}
+.auth-footer-link a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.auth-footer-link a:hover { text-decoration: underline; }
+
+/* Password strength */
+.pass-strength {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pass-strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width .3s ease, background .3s ease;
+  border-radius: 999px;
+}
+.pass-strength-label { margin-top: .25rem; font-weight: 500; }
+
+/* Responsive: columna única en móvil */
+@media (max-width: 640px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-brand { display: none; }
+  .auth-form-col { padding: 1.5rem 1rem; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .auth-card { padding: 1.75rem 1.25rem; }
+}

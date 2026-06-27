@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle – Food Store</title>
+  <link rel="stylesheet" href="../../../style.css" />
+  <link rel="stylesheet" href="./productDetail.css" />
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- Breadcrumb -->
+<div class="container">
+  <nav class="breadcrumb" aria-label="Navegación">
+    <a href="/src/pages/store/home/index.html">← Volver al catálogo</a>
+  </nav>
+</div>
+
+<!-- Estado de carga -->
+<div id="loading-state" class="container detail-loading">
+  <div class="spinner"></div>
+</div>
+
+<!-- Error / not found -->
+<div id="error-state" class="container hidden">
+  <div class="empty-state">
+    <div class="empty-icon">❓</div>
+    <h3>Producto no encontrado</h3>
+    <p>El producto que buscás no existe o fue eliminado.</p>
+    <a href="/src/pages/store/home/index.html" class="btn btn-primary mt-2">Volver al catálogo</a>
+  </div>
+</div>
+
+<!-- Contenido del producto -->
+<div id="detail-content" class="container detail-wrapper hidden">
+
+  <div class="detail-grid">
+
+    <!-- Imagen -->
+    <div class="detail-img-wrap">
+      <img id="detail-img" src="" alt="" class="detail-img" />
+      <span id="detail-cat-tag" class="detail-cat-tag"></span>
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+      <span id="detail-avail-badge" class="badge"></span>
+      <h1 id="detail-name" class="detail-name"></h1>
+      <p id="detail-desc" class="detail-desc"></p>
+
+      <div class="detail-price-row">
+        <span id="detail-price" class="detail-price"></span>
+        <span id="detail-stock" class="detail-stock-label"></span>
+      </div>
+
+      <!-- Selector de cantidad -->
+      <div class="quantity-selector" id="quantity-wrap">
+        <span class="qty-label">Cantidad</span>
+        <div class="qty-controls">
+          <button class="qty-btn" id="btn-minus" aria-label="Restar cantidad">−</button>
+          <span id="qty-value" class="qty-value">1</span>
+          <button class="qty-btn" id="btn-plus" aria-label="Sumar cantidad">+</button>
+        </div>
+      </div>
+
+      <!-- Alert de confirmación -->
+      <div id="add-success" class="alert alert-success hidden">
+        ✅ Producto agregado al carrito.
+        <a href="/src/pages/store/cart/index.html" style="font-weight:700;margin-left:.5rem">Ver carrito →</a>
+      </div>
+
+      <!-- Botones -->
+      <div class="detail-actions" id="detail-actions">
+        <button class="btn btn-primary btn-lg" id="btn-add-cart">
+          🛒 Agregar al Carrito
+        </button>
+        <a href="/src/pages/store/home/index.html" class="btn btn-outline btn-lg">
+          ← Volver
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="./productDetail.ts"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo – Food Store</title>
+  <link rel="stylesheet" href="../../../style.css" />
+  <link rel="stylesheet" href="./home.css" />
+</head>
+<body>
+
+<!-- Navbar dinámico -->
+<div id="navbar"></div>
+
+<!-- ─── Hero banner ──────────────────────────────────────────────────────── -->
+<section class="store-hero">
+  <div class="hero-content">
+    <h1>¿Qué se te antoja hoy? <span class="hero-emoji">🍔</span></h1>
+    <p>Hamburguesas, pizzas, empanadas y más — directo a tu puerta.</p>
+  </div>
+</section>
+
+<!-- ─── Main layout ──────────────────────────────────────────────────────── -->
+<div class="store-layout container">
+
+  <!-- Sidebar categorías -->
+  <aside class="store-sidebar">
+    <h3 class="sidebar-title">Categorías</h3>
+    <ul id="category-list" class="category-list">
+      <li>
+        <button class="cat-btn active" data-id="0">
+          <span class="cat-icon">🍽️</span>
+          <span>Todos los productos</span>
+        </button>
+      </li>
+      <!-- Se inyectan dinámicamente -->
+    </ul>
+  </aside>
+
+  <!-- Área principal -->
+  <main class="store-main">
+
+    <!-- Toolbar: búsqueda + ordenamiento -->
+    <div class="store-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Buscar productos…"
+          autocomplete="off"
+        />
+        <button class="search-clear hidden" id="search-clear" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <div class="toolbar-right">
+        <label class="sort-label" for="sort-select">Ordenar</label>
+        <select id="sort-select" class="sort-select">
+          <option value="">— Relevancia —</option>
+          <option value="name-asc">Nombre A → Z</option>
+          <option value="name-desc">Nombre Z → A</option>
+          <option value="price-asc">Precio ↑</option>
+          <option value="price-desc">Precio ↓</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Heading dinámico + contador -->
+    <div class="results-header">
+      <h2 id="section-title" class="section-title">Todos los Productos</h2>
+      <span id="results-count" class="results-count"></span>
+    </div>
+
+    <!-- Estado de carga -->
+    <div id="loading-state" class="loading-state">
+      <div class="skeleton-grid">
+        ${Array(8).fill('<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-70"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-40"></div></div></div>').join('')}
+      </div>
+    </div>
+
+    <!-- Estado vacío (no hay resultados) -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">🔍</div>
+      <h3>Sin resultados</h3>
+      <p>No encontramos productos que coincidan con tu búsqueda.</p>
+      <button class="btn btn-outline mt-2" id="btn-clear-filters">Limpiar filtros</button>
+    </div>
+
+    <!-- Grid de productos -->
+    <div id="product-grid" class="product-grid hidden"></div>
+
+  </main>
+</div>
+
+<script type="module" src="./home.ts"></script>
+</body>
+</html>
